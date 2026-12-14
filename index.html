@@ -3,6 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <title>Local time · Analog clock</title>
+    <meta
+      name="description"
+      content="A responsive neumorphic analog clock showing your local time."
+    />
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,27 +19,66 @@
         <div id="minute"></div>
         <div id="second"></div>
       </div>
-      <time></time>
-      <p></p>
-      <button type="button">Light mode</button>
+      <time id="local-time"></time>
+      <p id="local-date"></p>
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch to light mode"
+        aria-pressed="false"
+      >
+        Light mode
+      </button>
     </main>
     <script>
-      const button = document.querySelector("button");
-      function setTheme(light) {
-        document.body.classList.toggle("light", light);
-        button.textContent = light ? "Dark mode" : "Light mode";
+      const themeButton = document.querySelector("#theme-toggle");
+      const themeStorageKey = "theme";
+
+      function setTheme(theme, persist = false) {
+        const isLight = theme === "light";
+        document.body.dataset.theme = isLight ? "light" : "dark";
+        document.body.style.colorScheme = isLight ? "light" : "dark";
+        themeButton.setAttribute("aria-pressed", String(isLight));
+        themeButton.setAttribute(
+          "aria-label",
+          `Switch to ${isLight ? "dark" : "light"} mode`,
+        );
+        themeButton.textContent = isLight ? "Dark mode" : "Light mode";
+
+        if (persist) {
+          try {
+            localStorage.setItem(themeStorageKey, isLight ? "light" : "dark");
+          } catch (error) {
+            console.warn("Theme preference could not be saved.", error);
+          }
+        }
       }
+
       try {
-        setTheme(localStorage.getItem("theme") === "light");
-      } catch {}
-      button.onclick = () => {
-        const light = !document.body.classList.contains("light");
-        setTheme(light);
-        try {
-          localStorage.setItem("theme", light ? "light" : "dark");
-        } catch {}
-      };
+        setTheme(localStorage.getItem(themeStorageKey) || "dark");
+      } catch (error) {
+        console.warn("Theme preference could not be loaded.", error);
+        setTheme("dark");
+      }
+
+      themeButton.addEventListener("click", () => {
+        const nextTheme =
+          document.body.dataset.theme === "light" ? "dark" : "light";
+        setTheme(nextTheme, true);
+      });
+
+      window.addEventListener("storage", (event) => {
+        if (
+          event.key === themeStorageKey &&
+          (event.newValue === "light" || event.newValue === "dark")
+        ) {
+          setTheme(event.newValue);
+        }
+      });
+
       const clock = document.querySelector(".clock");
+      const timeElement = document.querySelector("#local-time");
+      const dateElement = document.querySelector("#local-date");
       const dateFormat = new Intl.DateTimeFormat(undefined, {
         weekday: "long",
         month: "long",
@@ -55,8 +98,9 @@
         );
         clock.style.setProperty("--minute", minutes * 6 + "deg");
         clock.style.setProperty("--second", now.getSeconds() * 6 + "deg");
-        document.querySelector("time").textContent = timeFormat.format(now);
-        document.querySelector("p").textContent = dateFormat.format(now);
+        timeElement.dateTime = now.toISOString();
+        timeElement.textContent = timeFormat.format(now);
+        dateElement.textContent = dateFormat.format(now);
         setTimeout(tick, 1000 - now.getMilliseconds());
       }
       tick();

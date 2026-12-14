@@ -1,142 +1,112 @@
-* {
+body {
+  --surface: #1a2636;
+  --ink: #eef6ff;
+  --accent: #ff886d;
+  --shade: #0e1928;
+  --shine: #2a394b;
   margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  background: var(--surface);
+  color: var(--ink);
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: 16px system-ui;
 }
-.clock-holder {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background: #091921;
+.light {
+  --surface: #e4ebf3;
+  --ink: #192c44;
+  --accent: #ce4026;
+  --shade: #b9c7da;
+  --shine: #fff;
+}
+main {
+  padding: 32px 0;
+}
+h1 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+}
+.clock,
+button {
+  box-shadow:
+    10px 12px 26px var(--shade),
+    -10px -12px 26px var(--shine);
+  border-radius: 50%;
 }
 .clock {
-  width: 21.875rem;
-  height: 21.875rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #091921 url(clock.png);
-  background-size: cover;
-  border: 4px solid #091921;
-  border-radius: 50%;
-  box-shadow: 0 -15px 15px rgba(255, 255, 255, 0.05),
-    inset 0 -15px 15px rgba(255, 255, 255, 0.05), 0 15px 15px rgba(0, 0, 0, 0.3),
-    inset 0 15px 15px rgba(0, 0, 0, 0.3);
+  width: min(78vw, 49vh, 395px);
+  aspect-ratio: 1;
+  position: relative;
+  margin: 40px auto;
+  border: 10px solid var(--surface);
+  background: var(--surface) url(clock.png) center/cover;
+  box-shadow:
+    12px 12px 26px var(--shade),
+    -12px -12px 26px var(--shine),
+    inset 7px 7px 17px var(--shade),
+    inset -7px -7px 17px var(--shine);
 }
-.clock:before {
+.clock div {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  height: 25%;
+  width: 2.5%;
+  background: var(--ink);
+  border-radius: 1em;
+  transform-origin: bottom;
+  transform: translateX(-50%) rotate(var(--hour));
+}
+#minute {
+  height: 34%;
+  width: 1.5%;
+  transform: translateX(-50%) rotate(var(--minute));
+}
+#second {
+  height: 39%;
+  width: 0.65%;
+  background: var(--accent);
+  transform: translateX(-50%) rotate(var(--second));
+}
+.clock:after {
   content: "";
   position: absolute;
-  width: 1rem;
-  height: 1rem;
-  background-color: #fff;
-  border-radius: 50%;
-  z-index: 10;
-}
-.clock .hour,
-.clock .min,
-.clock .sec {
-  position: absolute;
-}
-.clock .hour,
-.hr {
-  width: 10rem;
-  height: 10rem;
-}
-.clock .min,
-.mn {
-  width: 11.875rem;
-  height: 11.875rem;
-}
-.clock .sec,
-.sc {
-  width: 14.375rem;
-  height: 14.375rem;
-}
-
-.hr,
-.mn,
-.sc {
-  display: flex;
-  justify-content: center;
-  position: absolute;
+  inset: 47.5%;
+  background: var(--accent);
   border-radius: 50%;
 }
-.hr:before {
-  content: "";
-  position: absolute;
-  width: 0.5rem;
-  height: 5rem;
-  background: #ff105e;
-  z-index: 1;
-  border-radius: 6px 6px 0 0;
+time {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(27px, 8vw, 44px);
+  font-weight: 600;
 }
-.mn:before {
-  content: "";
-  position: absolute;
-  width: 0.25rem;
-  height: 5.625rem;
-  background: #fff;
-  z-index: 2;
-  border-radius: 6px 6px 0 0;
+p {
+  margin: 4px 0 26px;
+  opacity: 0.8;
 }
-.sc:before {
-  content: "";
-  position: absolute;
-  width: 0.125rem;
-  height: 9.375rem;
-  background: #fff;
-  z-index: 3;
-  border-radius: 6px 6px 0 0;
-}
-.toggle-btn {
-  position: absolute;
-  top: 1.875rem;
-  right: 9.375rem;
-  width: 1.25rem;
-  height: 1.25rem;
-  font-size: 1.125rem;
-  border-radius: 50%;
-  background: #d1dae3;
-  color: #d1dae3;
-  font-family: consolas;
+button {
+  font: inherit;
   cursor: pointer;
-  display: flex;
-  align-items: center;
+  color: inherit;
+  background: inherit;
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 22px;
 }
-.toggle-btn:before {
-  white-space: nowrap;
-  position: absolute;
-  content: "Light Mode";
-  left: 1.625rem;
+button:before {
+  content: "☀ ";
+  color: var(--accent);
 }
-
-.clock-holder.light {
-  background: #d1dae3;
+.light button {
+  box-shadow:
+    inset 4px 4px 10px var(--shade),
+    inset -4px -4px 10px var(--shine);
 }
-.clock-holder.light .clock {
-  background: #d1dae3 url(clock.png);
-  background-size: cover;
-  border: 4px solid #cad3dc;
-  border-radius: 50%;
-  box-shadow: -8px -8px 15px rgba(255, 255, 255, 0.5),
-    10px 10px 10px rgba(0, 0, 0, 0.1),
-    inset -8px -8px 15px rgba(255, 255, 255, 0.5),
-    inset 10px 10px 10px rgba(0, 0, 0, 0.1);
+.light button:before {
+  content: "☾ ";
 }
-.clock-holder.light .clock:before {
-  background: #008eff;
-}
-.clock-holder.light .mn:before {
-  background: #091921;
-}
-.clock-holder.light .sc:before {
-  background: #008eff;
-}
-.clock-holder.light .toggle-btn {
-  background: #091921;
-  color: #091921;
-}
-.clock-holder.light .toggle-btn:before {
-  content: "Dark Mode";
+button:focus-visible {
+  outline: 3px solid var(--accent);
 }

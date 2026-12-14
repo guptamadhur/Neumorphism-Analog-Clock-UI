@@ -1,54 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<html>
-
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Analog Clock UI</title>
+  <head>
+    <meta charset="utf-8" />
+    <title>Local time · Analog clock</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta name="description" content="Analog Clock UI --Madhur Gupta" />
-</head>
-
-<body>
-    <div class="clock-holder">
-        <div class="clock">
-            <div class="hour">
-                <div class="hr" id="hr"></div>
-            </div>
-            <div class="min">
-                <div class="mn" id="mn"></div>
-            </div>
-            <div class="sec">
-                <div class="sc" id="sc"></div>
-            </div>
-        </div>
-        <div class="toggle-btn" onclick="changeMode()"></div>
-    </div>
-</body>
-<script type="text/javascript">
-    const changeMode = () => {
-        const mode_change = document.querySelector('.clock-holder');
-        mode_change.classList.toggle('light');
-    }
-
-    const deg = 6;
-    const hr = document.querySelector("#hr");
-    const mn = document.querySelector("#mn");
-    const sc = document.querySelector("#sc");
-
-    setInterval(() => {
-        let day = new Date();
-        let hh = day.getHours() * 30;
-        let mm = day.getMinutes() * deg;
-        let ss = day.getSeconds() * deg;
-
-        hr.style.transform = `rotateZ(${(hh) + (mm / 12)}deg)`;
-        mn.style.transform = `rotateZ(${mm}deg)`;
-        sc.style.transform = `rotateZ(${ss}deg)`;
-    });
-</script>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <main>
+      <h1>Local time</h1>
+      <div class="clock" aria-hidden="true">
+        <div id="hour"></div>
+        <div id="minute"></div>
+        <div id="second"></div>
+      </div>
+      <time></time>
+      <p></p>
+      <button type="button">Light mode</button>
+    </main>
+    <script>
+      const button = document.querySelector("button");
+      function setTheme(light) {
+        document.body.classList.toggle("light", light);
+        button.textContent = light ? "Dark mode" : "Light mode";
+      }
+      try {
+        setTheme(localStorage.getItem("theme") === "light");
+      } catch {}
+      button.onclick = () => {
+        const light = !document.body.classList.contains("light");
+        setTheme(light);
+        try {
+          localStorage.setItem("theme", light ? "light" : "dark");
+        } catch {}
+      };
+      const clock = document.querySelector(".clock");
+      const dateFormat = new Intl.DateTimeFormat(undefined, {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+      });
+      const timeFormat = new Intl.DateTimeFormat(undefined, {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      });
+      function tick() {
+        const now = new Date();
+        const minutes = now.getMinutes() + now.getSeconds() / 60;
+        clock.style.setProperty(
+          "--hour",
+          now.getHours() * 30 + minutes / 2 + "deg",
+        );
+        clock.style.setProperty("--minute", minutes * 6 + "deg");
+        clock.style.setProperty("--second", now.getSeconds() * 6 + "deg");
+        document.querySelector("time").textContent = timeFormat.format(now);
+        document.querySelector("p").textContent = dateFormat.format(now);
+        setTimeout(tick, 1000 - now.getMilliseconds());
+      }
+      tick();
+    </script>
+  </body>
 </html>

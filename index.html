@@ -24,10 +24,13 @@
       <button
         id="theme-toggle"
         type="button"
-        aria-label="Switch to light mode"
-        aria-pressed="false"
+        role="switch"
+        aria-label="Light mode"
+        aria-checked="false"
       >
-        Light mode
+        <span aria-hidden="true">Dark</span>
+        <i aria-hidden="true"></i>
+        <span aria-hidden="true">Light</span>
       </button>
     </main>
     <script>
@@ -38,13 +41,7 @@
         const isLight = theme === "light";
         document.body.dataset.theme = isLight ? "light" : "dark";
         document.body.style.colorScheme = isLight ? "light" : "dark";
-        themeButton.setAttribute("aria-pressed", String(isLight));
-        themeButton.setAttribute(
-          "aria-label",
-          `Switch to ${isLight ? "dark" : "light"} mode`,
-        );
-        themeButton.textContent = isLight ? "Dark mode" : "Light mode";
-
+        themeButton.setAttribute("aria-checked", String(isLight));
         if (persist) {
           try {
             localStorage.setItem(themeStorageKey, isLight ? "light" : "dark");
@@ -68,11 +65,8 @@
       });
 
       window.addEventListener("storage", (event) => {
-        if (
-          event.key === themeStorageKey &&
-          (event.newValue === "light" || event.newValue === "dark")
-        ) {
-          setTheme(event.newValue);
+        if (event.key === themeStorageKey || event.key === null) {
+          setTheme(event.newValue || "dark");
         }
       });
 

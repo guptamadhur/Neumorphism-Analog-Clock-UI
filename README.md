@@ -1,13 +1,17 @@
-# Neumorphism-Analog-Clock-UI
+# Neumorphic analog clock
 
-A responsive, neumorphic analog clock that displays your current local time and date.
+The analog hands, digital time and date follow the device clock and local time zone. The display updates once per second.
 
-## Run locally
+## Run
 
-Open `index.html` directly in a modern browser. No build step or external dependencies are required.
+Open `index.html` directly in a modern browser. The HTML, CSS and clock image are self-contained. No package installation or build is needed.
 
-The clock uses your device's local time zone. Use the **Light mode** / **Dark mode** button to switch themes; your selection is saved in browser storage when available and synchronized across open tabs.
+## Themes
 
-## Project
+The switch shows the active theme with a sliding indicator and an underlined label. Click it or focus it and press Space or Enter. The default is dark.
 
-Original design: https://madhurgupta.web.app/project/analog-clock
+With browser storage enabled, the selection survives reloads and syncs between tabs on the same origin. Clearing the saved theme resets other open tabs to dark. With storage disabled, the switch still works for the current page.
+
+For a local cross-tab check, run `python3 -m http.server 8000` and open [the clock](http://localhost:8000) in two tabs. Toggle the theme in either tab and confirm that both update while the seconds advance.
+
+[Original project](https://madhurgupta.web.app/project/analog-clock)

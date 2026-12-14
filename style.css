@@ -115,17 +115,40 @@ button {
 button:hover {
   transform: translateY(-2px);
 }
-button:before {
-  content: "☀ ";
-  color: var(--accent);
-}
-body[data-theme="light"] button {
+#theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px;
   box-shadow:
-    inset 4px 4px 10px var(--shade),
-    inset -4px -4px 10px var(--shine);
+    inset 3px 3px 8px var(--shade),
+    inset -3px -3px 8px var(--shine);
 }
-body[data-theme="light"] button:before {
-  content: "☾ ";
+#theme-toggle span {
+  padding: 10px 14px;
+  border-radius: 24px;
+}
+#theme-toggle i {
+  width: 48px;
+  padding: 4px;
+  border-radius: 20px;
+  background: var(--ink);
+}
+#theme-toggle i::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform 180ms ease;
+}
+#theme-toggle[aria-checked="true"] i::before {
+  transform: translateX(22px);
+}
+#theme-toggle[aria-checked="false"] span:first-child,
+#theme-toggle[aria-checked="true"] span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 button:focus-visible {
   outline: 3px solid var(--accent);
